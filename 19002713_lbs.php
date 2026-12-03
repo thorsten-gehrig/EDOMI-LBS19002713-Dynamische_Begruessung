@@ -1,5 +1,5 @@
 ###[DEF]###
-[name		= Dynamische Begruessung v1.1	]
+[name		= Dynamische Begruessung v1.2	]
 
 [e#1		= Trigger (1=Komm, 2=Geh, 3=Komm+Status, 4=Geh+Status)	]
 [e#2		= Name				]
@@ -17,7 +17,7 @@
 ###[HELP]###
 Der Baustein generiert dynamische Begrüßungen und Verabschiedungen für Sprachassistenten.
 
-Version: 1.1
+Version: 1.2
 
 Eingänge:
 E1: Trigger (1 = Begrüßung / Ankunft, 2 = Verabschiedung / Verlassen, 3 = Begrüßung mit Status, 4 = Verabschiedung mit Status)
@@ -36,7 +36,8 @@ E1 = 1 und E1 = 2 entfällt der Statusteil, es wird nur der Begrüßungs- bzw.
 Verabschiedungstext ausgegeben.
 
 Zeitfenster der Begrüßung (Serverzeit):
-04:00-11:59 = Morgen, 12:00-17:59 = Nachmittag, 18:00-03:59 = Abend.
+04:00-09:59 = Morgen, 10:00-13:59 = Tag, 14:00-17:59 = Nachmittag,
+18:00-03:59 = Abend.
 Samstag, Sonntag und E5 = 1 verwenden jeweils den entspannten Textpool.
 
 Ausgänge:
@@ -47,7 +48,7 @@ A1: Fertiger Sprachtext (kann direkt an Alexa / LBS 19002715 übergeben werden)
 <?
 /**
  * EDOMI LBS 19002713 - Dynamische Begruessung
- * Version 1.1
+ * Version 1.2
  *
  * Copyright (C) 2026 Thorsten Gehrig
  *
@@ -97,8 +98,8 @@ function LB_LBSID($id) {
             
             $greetings = array();
             
-            // Zeitfenster: 04:00-11:59 Morgen, 12:00-17:59 Nachmittag, 18:00-03:59 Abend
-            if ($hour >= 4 && $hour < 12) {
+            // Zeitfenster: 04:00-09:59 Morgen, 10:00-13:59 Tag, 14:00-17:59 Nachmittag, 18:00-03:59 Abend
+            if ($hour >= 4 && $hour < 10) {
                 if ($relaxed_mode) {
                     $greetings = array(
                         "Guten Morgen, $name! Genieß deinen freien Tag.",
@@ -121,7 +122,30 @@ function LB_LBSID($id) {
                         "Moin $name! Lass uns den Tag entspannt angehen."
                     );
                 }
-            } elseif ($hour >= 12 && $hour < 18) {
+            } elseif ($hour >= 10 && $hour < 14) {
+                if ($relaxed_mode) {
+                    $greetings = array(
+                        "Guten Tag, $name! Genieß die freie Zeit am Mittag.",
+                        "Hallo $name. Kein Stress, heute ist frei.",
+                        "Willkommen zurück, $name. Zeit für eine entspannte Mittagspause.",
+                        "Hey $name, lass dir den freien Tag gut gehen.",
+                        "Mahlzeit $name! Gönn dir eine ruhige Pause."
+                    );
+                } else {
+                    $greetings = array(
+                        "Guten Tag, $name. Willkommen zurück.",
+                        "Hallo $name! Schön, dass du zur Mittagszeit da bist.",
+                        "Hey $name, genau richtig zur Tagesmitte.",
+                        "Mahlzeit $name! Willkommen daheim.",
+                        "Hallo $name. Die Mitte des Tages gehört jetzt dir.",
+                        "Willkommen daheim, $name. Zeit für eine Mittagspause.",
+                        "Guten Tag, $name. Ich hoffe, der Vormittag war erfolgreich.",
+                        "Hallo $name! Halbzeit für heute.",
+                        "Schönen Tag, $name. Der Magen meldet sich sicher bald.",
+                        "Guten Tag, $name. Alles bereit für den Rest des Tages."
+                    );
+                }
+            } elseif ($hour >= 14 && $hour < 18) {
                 if ($relaxed_mode) {
                     $greetings = array(
                         "Schönen Nachmittag, $name! Genieß deine freie Zeit.",
