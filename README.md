@@ -5,7 +5,7 @@ Sprachassistenten erzeugt – abhängig von Tageszeit, Wochenende/Feiertag,
 PV-Leistung, Batteriestand, anwesenden Personen und anstehenden Müllabholungen.
 
 * **LBS-Nummer:** 19002713
-* **Version:** 1.0
+* **Version:** 1.1
 * **Lizenz:** GNU Lesser General Public License v3.0 (LGPL-3.0)
 * **Datei:** `19002713_lbs.php`
 * **Ausgabe:** fertiger Sprachtext, der direkt an Alexa bzw. an den
@@ -39,7 +39,8 @@ mit allen Zusatzinfos.
 ## Logik
 
 **Begrüßung (E1 = 1 oder 3)**
-* Textpool je nach Tageszeit (vor 12 Uhr, 12–18 Uhr, ab 18 Uhr)
+* Textpool je nach Tageszeit (Serverzeit): 04:00–11:59 Morgen,
+  12:00–17:59 Nachmittag, 18:00–03:59 Abend
 * eigener, entspannterer Textpool an Wochenenden und Feiertagen
 * Statusansage nur bei E1 = 3:
   * PV-Leistung > 1000 W → Ansage der Leistung:
@@ -73,6 +74,8 @@ Dieser Logikbaustein steht unter der **GNU Lesser General Public License v3.0
 
 ## Changelog
 
+* **1.1** – Zeitfenster neu: Abend jetzt 18:00–03:59, Morgen ab 04:00
+  (vorher Morgen 00:00–11:59). Nachmittag unverändert 12:00–17:59.
 * **1.0** – Erste veröffentlichte Version: Trigger 1–4 (Komm/Geh, jeweils mit
   und ohne Status), Tageszeit- und Wochenend-/Feiertagsbegrüßungen,
   PV-/Batterie-Statusansage bei E1 = 3, Müll-Erinnerung bei E1 = 4.
